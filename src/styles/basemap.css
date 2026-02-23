@@ -1,0 +1,57 @@
+/* Basemap gallery custom styles to make tiles grid-like and more compact */
+.esri-basemap-gallery__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  padding: 8px;
+}
+
+.esri-basemap-gallery__item {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  cursor: pointer;
+}
+
+.esri-basemap-gallery__item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.esri-basemap-gallery__thumbnail,
+.esri-basemap-gallery__image {
+  width: 100%;
+  height: 88px;
+  object-fit: cover;
+  display: block;
+}
+
+.esri-basemap-gallery__title {
+  font-size: 12px;
+  padding: 6px 8px;
+  text-align: center;
+  color: #333;
+}
+
+/* Make gallery panel narrower so it doesn't cover too much of the view */
+.esri-expand__content .esri-widget--panel,
+.esri-basemap-gallery {
+  min-width: 320px;
+  max-width: 420px;
+}
+
+/* Improve expand button sizing */
+.esri-expand__button {
+  padding: 6px !important;
+}
+
+/* Small screens: make thumbnails slightly smaller */
+@media (max-width: 600px) {
+  .esri-basemap-gallery__gallery {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 6px;
+  }
+  .esri-basemap-gallery__thumbnail { height: 72px; }
+}
